@@ -20,6 +20,10 @@ const orderItemSchema = new mongoose.Schema(
       type: Number,
       required: true,
       min: 1
+    },
+    isPremium: {
+      type: Boolean,
+      default: false
     }
   },
   { _id: false }

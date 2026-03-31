@@ -22,7 +22,7 @@ app.use(express.urlencoded({ extended: true }));
 app.use("/uploads", express.static(path.join(__dirname, "uploads")));
 
 app.get("/api/health", (_, res) => {
-  res.json({ status: "ok", service: "StickerDrop API" });
+  res.json({ status: "ok", service: "PasteUp API" });
 });
 
 app.post("/api/admin/login", (req, res) => {
@@ -60,7 +60,7 @@ mongoose
   .connect(process.env.MONGO_URI)
   .then(() => {
     app.listen(PORT, () => {
-      console.log(`StickerDrop backend running on port ${PORT}`);
+      console.log(`PasteUp backend running on port ${PORT}`);
     });
   })
   .catch((error) => {

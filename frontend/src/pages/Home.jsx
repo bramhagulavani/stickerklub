@@ -2,18 +2,24 @@ import { Link } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { api } from "../api";
 import StickerCard from "../components/StickerCard";
+import PremiumCard from "../components/PremiumCard";
 import { useCart } from "../context/CartContext";
 
 const Home = ({ onWhatsAppOpen }) => {
   const [hotPicks, setHotPicks] = useState([]);
+  const [premiumPicks, setPremiumPicks] = useState([]);
   const { addToCart, setIsCartOpen } = useCart();
 
   useEffect(() => {
     const loadHotPicks = async () => {
       try {
-        const { data } = await api.get("/stickers");
+        const [{ data }, { data: premiumData }] = await Promise.all([
+          api.get("/stickers"),
+          api.get("/stickers/premium")
+        ]);
         const picks = data.filter((item) => ["hot", "new"].includes(item.tag)).slice(0, 8);
         setHotPicks(picks);
+        setPremiumPicks(premiumData.slice(0, 4));
       } catch (error) {
         console.error(error);
       }
@@ -26,17 +32,17 @@ const Home = ({ onWhatsAppOpen }) => {
     <main className="page">
       <section className="hero">
         <p className="hero-kicker">Pune's student sticker drop</p>
-        <h1>Collect Your Vibe. One Sticker At A Time.</h1>
+        <h1>Paste your style everywhere.</h1>
         <p>Playful, real-photo stickers for laptops, journals, bottles and dorm walls.</p>
         <div className="hero-actions">
-          <Link to="/shop" className="cta-btn">Shop All Stickers</Link>
-          <button className="wa-btn" onClick={onWhatsAppOpen}>Order via WhatsApp</button>
+          <Link to="/shop" className="small-cta">Shop Stickers</Link>
+          <Link to="/premium" className="premium-outline-btn">View Premium ✦</Link>
         </div>
       </section>
 
       <section className="stats-grid">
         <article className="stat-card"><h3>70+</h3><p>Stickers in stock</p></article>
-        <article className="stat-card"><h3>100%</h3><p>Student Loved</p></article>
+        <article className="stat-card"><h3>✦</h3><p>Premium Collection</p></article>
         <article className="stat-card"><h3>4.9</h3><p>Average rating</p></article>
       </section>
 
@@ -48,6 +54,29 @@ const Home = ({ onWhatsAppOpen }) => {
         <div className="sticker-grid">
           {hotPicks.map((sticker) => (
             <StickerCard
+              key={sticker._id}
+              sticker={sticker}
+              onQuickAdd={(item) => {
+                addToCart(item, 1);
+                setIsCartOpen(true);
+              }}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="section-block premium-teaser">
+        <div className="section-head">
+          <div>
+            <h2 className="premium-title">✦ Premium Collection</h2>
+            <p className="helper-text">Exclusive drops. Limited stock. Only the best.</p>
+          </div>
+          <Link to="/premium" className="premium-link">See All Premium →</Link>
+        </div>
+
+        <div className="premium-grid teaser-grid">
+          {premiumPicks.map((sticker) => (
+            <PremiumCard
               key={sticker._id}
               sticker={sticker}
               onQuickAdd={(item) => {

@@ -6,6 +6,7 @@ import CartDrawer from "./components/CartDrawer";
 import OrderModal from "./components/OrderModal";
 import Home from "./pages/Home";
 import Shop from "./pages/Shop";
+import Premium from "./pages/Premium";
 import ProductDetail from "./pages/ProductDetail";
 import Checkout from "./pages/Checkout";
 import Admin from "./pages/Admin";
@@ -16,13 +17,14 @@ const App = () => {
 
   return (
     <div className="app-shell">
-      <Navbar onWhatsAppOpen={() => setIsOrderModalOpen(true)} />
+      <Navbar />
       <Marquee />
 
       <div className="route-fade" key={location.pathname}>
         <Routes location={location}>
           <Route path="/" element={<Home onWhatsAppOpen={() => setIsOrderModalOpen(true)} />} />
           <Route path="/shop" element={<Shop />} />
+          <Route path="/premium" element={<Premium />} />
           <Route path="/product/:id" element={<ProductDetail />} />
           <Route path="/checkout" element={<Checkout />} />
           <Route path="/admin" element={<Admin />} />

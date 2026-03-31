@@ -4,14 +4,14 @@ const CartContext = createContext(null);
 
 export const CartProvider = ({ children }) => {
   const [cartItems, setCartItems] = useState(() => {
-    const raw = localStorage.getItem("stickerdrop-cart");
+    const raw = localStorage.getItem("pasteup-cart") || localStorage.getItem("stickerdrop-cart");
     return raw ? JSON.parse(raw) : [];
   });
   const [isCartOpen, setIsCartOpen] = useState(false);
   const [flashCart, setFlashCart] = useState(false);
 
   useEffect(() => {
-    localStorage.setItem("stickerdrop-cart", JSON.stringify(cartItems));
+    localStorage.setItem("pasteup-cart", JSON.stringify(cartItems));
   }, [cartItems]);
 
   const addToCart = (sticker, qty = 1) => {
@@ -35,7 +35,9 @@ export const CartProvider = ({ children }) => {
           price: sticker.price,
           qty: Math.min(qty, sticker.stock),
           stock: sticker.stock,
-          image: sticker.image
+          image: sticker.image,
+          isPremium: Boolean(sticker.isPremium),
+          premiumNote: sticker.premiumNote || ""
         }
       ];
     });

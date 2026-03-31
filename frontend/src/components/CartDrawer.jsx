@@ -33,7 +33,9 @@ const CartDrawer = () => {
             {cartItems.map((item) => (
               <div className="drawer-item" key={item.sticker}>
                 <div>
-                  <h4>{item.name}</h4>
+                  <h4>
+                    {item.name} {item.isPremium ? <span className="premium-inline-tag">♛ Premium</span> : null}
+                  </h4>
                   <p>{formatINR(item.price)} each</p>
                 </div>
                 <div className="qty-row">

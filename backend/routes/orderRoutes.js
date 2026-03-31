@@ -64,7 +64,8 @@ router.post("/", async (req, res) => {
         sticker: sticker._id,
         name: sticker.name,
         price: sticker.price,
-        qty
+        qty,
+        isPremium: Boolean(sticker.isPremium)
       });
 
       totalAmount += sticker.price * qty;

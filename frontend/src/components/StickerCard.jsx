@@ -16,11 +16,6 @@ const StickerCard = ({ sticker, onQuickAdd }) => {
         {sticker.tag && <span className={`tag-badge ${sticker.tag}`}>{sticker.tag.toUpperCase()}</span>}
         {isLowStock && <span className="stock-badge low">Only {sticker.stock} left!</span>}
         {isSoldOut && <span className="stock-badge sold">Sold Out</span>}
-        {!isSoldOut && (
-          <button className="quick-add" onClick={() => onQuickAdd(sticker)}>
-            +
-          </button>
-        )}
       </div>
 
       <div className="card-body">

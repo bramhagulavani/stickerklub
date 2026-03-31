@@ -14,7 +14,12 @@ const Shop = () => {
     const loadStickers = async () => {
       setLoading(true);
       try {
-        const query = selectedCategory === "All" ? "" : `?cat=${encodeURIComponent(selectedCategory)}`;
+        const params = new URLSearchParams();
+        params.append("premium", "false");
+        if (selectedCategory !== "All") {
+          params.append("cat", selectedCategory);
+        }
+        const query = `?${params.toString()}`;
         const { data } = await api.get(`/stickers${query}`);
         setStickers(data);
       } catch (error) {

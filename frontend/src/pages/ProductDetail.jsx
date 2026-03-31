@@ -42,8 +42,12 @@ const ProductDetail = () => {
 
         <div className="product-info">
           <p className="hero-kicker">{sticker.category}</p>
+          {sticker.isPremium ? <p className="premium-inline-tag detail-premium">♛ Premium</p> : null}
           <h1>{sticker.name}</h1>
           <p className="price large">{formatINR(sticker.price)}</p>
+          {sticker.isPremium && sticker.premiumNote ? (
+            <p className="premium-note">{sticker.premiumNote}</p>
+          ) : null}
           <p>{sticker.description || "No description available."}</p>
           <p className="helper-text">
             {soldOut ? "Sold Out" : `In Stock: ${sticker.stock}`}

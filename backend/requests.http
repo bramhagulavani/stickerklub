@@ -6,8 +6,8 @@ POST http://localhost:5000/api/admin/login
 Content-Type: application/json
 
 {
-  "username": "admin",
-  "password": "yourpassword"
+  "username": "pasteup_admin",
+  "password": "YourStrongPassword@123"
 }
 
 ### Get Stickers

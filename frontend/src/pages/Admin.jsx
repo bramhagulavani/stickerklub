@@ -8,6 +8,8 @@ const initialForm = {
   stock: "",
   category: "Anime",
   tag: "",
+  isPremium: false,
+  premiumNote: "",
   isAvailable: true
 };
 
@@ -16,7 +18,7 @@ const categoryOptions = ["Anime", "Motivational", "Nature", "Tech", "Kawaii", "G
 const tagOptions = ["", "hot", "new", "low"];
 
 const Admin = () => {
-  const [token, setToken] = useState(() => localStorage.getItem("stickerdrop-admin-token") || "");
+  const [token, setToken] = useState(() => localStorage.getItem("pasteup-admin-token") || localStorage.getItem("stickerdrop-admin-token") || "");
   const [credentials, setCredentials] = useState({ username: "", password: "" });
   const [stickers, setStickers] = useState([]);
   const [orders, setOrders] = useState([]);
@@ -56,7 +58,7 @@ const Admin = () => {
 
     try {
       const { data } = await api.post("/admin/login", credentials);
-      localStorage.setItem("stickerdrop-admin-token", data.token);
+      localStorage.setItem("pasteup-admin-token", data.token);
       setToken(data.token);
     } catch (apiError) {
       setError(apiError.response?.data?.message || "Login failed");
@@ -96,6 +98,8 @@ const Admin = () => {
       stock: sticker.stock,
       category: sticker.category,
       tag: sticker.tag || "",
+      isPremium: Boolean(sticker.isPremium),
+      premiumNote: sticker.premiumNote || "",
       isAvailable: sticker.isAvailable
     });
   };
@@ -156,6 +160,7 @@ const Admin = () => {
             className="ghost-btn"
             onClick={() => {
               localStorage.removeItem("stickerdrop-admin-token");
+              localStorage.removeItem("pasteup-admin-token");
               setToken("");
             }}
           >
@@ -165,6 +170,7 @@ const Admin = () => {
 
         <div className="stats-grid">
           <article className="stat-card"><h3>{stickers.length}</h3><p>Total Stickers</p></article>
+          <article className="stat-card"><h3>{stickers.filter((item) => item.isPremium).length}</h3><p>Premium Stickers</p></article>
           <article className="stat-card"><h3>{orders.length}</h3><p>Total Orders</p></article>
           <article className="stat-card"><h3>{pendingCount}</h3><p>Pending Orders</p></article>
         </div>
@@ -184,6 +190,19 @@ const Admin = () => {
             <select value={form.tag} onChange={(event) => setForm((prev) => ({ ...prev, tag: event.target.value }))}>
               {tagOptions.map((option) => <option key={option || "none"} value={option}>{option || "No tag"}</option>)}
             </select>
+            <label className="inline-check">
+              <input
+                type="checkbox"
+                checked={form.isPremium}
+                onChange={(event) => setForm((prev) => ({ ...prev, isPremium: event.target.checked }))}
+              />
+              Mark as Premium
+            </label>
+            <input
+              value={form.premiumNote}
+              onChange={(event) => setForm((prev) => ({ ...prev, premiumNote: event.target.value }))}
+              placeholder="Premium note (e.g. Holographic finish, A3 size)"
+            />
             <input type="file" accept="image/*" onChange={(event) => setFile(event.target.files?.[0] || null)} />
             <button className="cta-btn" type="submit">{editingId ? "Update Sticker" : "Add Sticker"}</button>
           </form>
@@ -193,7 +212,7 @@ const Admin = () => {
               <div key={sticker._id} className="table-row">
                 <div>
                   <strong>{sticker.name}</strong>
-                  <p>{formatINR(sticker.price)} | Stock: {sticker.stock}</p>
+                  <p>{formatINR(sticker.price)} | Stock: {sticker.stock} {sticker.isPremium ? "| Premium" : ""}</p>
                 </div>
                 <div className="inline-actions">
                   <button onClick={() => editSticker(sticker)}>Edit</button>

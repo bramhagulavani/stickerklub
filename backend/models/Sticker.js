@@ -48,6 +48,14 @@ const stickerSchema = new mongoose.Schema(
       enum: tags,
       default: ""
     },
+    isPremium: {
+      type: Boolean,
+      default: false
+    },
+    premiumNote: {
+      type: String,
+      default: ""
+    },
     isAvailable: {
       type: Boolean,
       default: true

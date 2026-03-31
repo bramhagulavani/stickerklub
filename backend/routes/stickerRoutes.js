@@ -39,7 +39,7 @@ const normalizeImagePath = (filePath) => {
 
 router.get("/", async (req, res) => {
   try {
-    const { cat, tag } = req.query;
+    const { cat, tag, premium } = req.query;
     const query = { isAvailable: true };
 
     if (cat && cat !== "All") {
@@ -50,10 +50,27 @@ router.get("/", async (req, res) => {
       query.tag = tag;
     }
 
+    if (premium === "true") {
+      query.isPremium = true;
+    }
+
+    if (premium === "false") {
+      query.isPremium = { $ne: true };
+    }
+
     const stickers = await Sticker.find(query).sort({ createdAt: -1 });
     return res.json(stickers);
   } catch (error) {
     return res.status(500).json({ message: "Failed to fetch stickers" });
+  }
+});
+
+router.get("/premium", async (_, res) => {
+  try {
+    const stickers = await Sticker.find({ isAvailable: true, isPremium: true }).sort({ createdAt: -1 });
+    return res.json(stickers);
+  } catch (error) {
+    return res.status(500).json({ message: "Failed to fetch premium stickers" });
   }
 });
 

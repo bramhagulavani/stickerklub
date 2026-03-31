@@ -1,12 +1,14 @@
 const marqueeItems = [
-  "Anime",
-  "Motivational",
-  "Nature",
   "Tech",
   "Kawaii",
   "Gaming",
   "Aesthetic",
-  "UPI + COD Available"
+  "UPI + COD Available",
+  "Anime",
+  "Motivational",
+  "Nature",
+  "Premium Collection ✦",
+  "Free Pickup Pune"
 ];
 
 const Marquee = () => {
