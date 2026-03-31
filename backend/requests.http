@@ -1,0 +1,29 @@
+### Health
+GET http://localhost:5000/api/health
+
+### Admin Login
+POST http://localhost:5000/api/admin/login
+Content-Type: application/json
+
+{
+  "username": "admin",
+  "password": "yourpassword"
+}
+
+### Get Stickers
+GET http://localhost:5000/api/stickers
+
+### Place Order
+POST http://localhost:5000/api/orders
+Content-Type: application/json
+
+{
+  "customerName": "Aarav",
+  "phone": "9876543210",
+  "address": "Hostel Road, Pune",
+  "paymentMethod": "UPI",
+  "orderMethod": "Online",
+  "items": [
+    { "sticker": "REPLACE_STICKER_ID", "qty": 1 }
+  ]
+}
